@@ -9,8 +9,8 @@
 <meta name="twitter:site" content="@morishin127">
 <meta name="twitter:title" content="<%= title %> / <%= author %> | Guitar Tabs">
 <meta name="twitter:description" content="耳コピしたのを忘れないように打ち込んだやつ">
-<script src="https://cdn.jsdelivr.net/npm/@coderline/alphatab@latest/dist/alphaTab.js"></script>
-<script src="https://kit.fontawesome.com/bce8ae9d9d.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@coderline/alphatab@latest/dist/alphaTab.js" defer></script>
+<script src="https://kit.fontawesome.com/bce8ae9d9d.js" crossorigin="anonymous" defer></script>
 <style type="text/css">
   body {
     font-family: Arial, Helvetica, sans-serif;
@@ -368,6 +368,8 @@ header {
 </template>
 
 <script type="text/javascript">
+// alphaTab is loaded with defer; deferred scripts run before DOMContentLoaded.
+document.addEventListener("DOMContentLoaded", () => {
   // load elements
   const wrapper = document.querySelector(".at-wrap");
   const main = wrapper.querySelector(".at-main");
@@ -554,4 +556,5 @@ header {
     songPosition.innerText =
       formatDuration(e.currentTime) + " / " + formatDuration(e.endTime);
   });
+});
 </script>
